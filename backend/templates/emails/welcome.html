@@ -1,0 +1,28 @@
+{% extends "emails/base.html" %}
+
+{% block content %}
+<h2>欢迎加入{{ system_name }}</h2>
+<p>尊敬的{{ name }}：</p>
+<p>恭喜您成功注册{{ system_name }}实验室设备管理系统！您的账户已创建完成。</p>
+
+<div class="status-box">
+    <p><strong>注册信息：</strong></p>
+    <p>学号：{{ student_id }}</p>
+    <p>姓名：{{ name }}</p>
+    <p>学院：{{ college_name }}</p>
+    <p>注册时间：{{ register_time }}</p>
+</div>
+
+<div class="info-box">
+    <p>您现在可以：</p>
+    <ul>
+        <li>登录系统查看可借用的设备</li>
+        <li>提交设备借用申请</li>
+        <li>查看您的借用记录</li>
+        <li>接收系统通知和消息</li>
+    </ul>
+</div>
+
+<p>如有任何问题，请随时与我们联系。</p>
+<p>祝您使用愉快！</p>
+{% endblock %}

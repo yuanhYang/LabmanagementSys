@@ -1,0 +1,16 @@
+# 排除 .env 文件
+.env
+.env.*
+*.env
+
+# 排除其他不需要的文件
+.git
+.gitignore
+README.md
+*.pyc
+__pycache__
+.pytest_cache
+.coverage
+htmlcov/
+.DS_Store
+*.log

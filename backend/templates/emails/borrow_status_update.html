@@ -1,0 +1,40 @@
+{% extends "emails/base.html" %}
+
+{% block content %}
+<h2>借用申请状态更新</h2>
+<p>尊敬的{{ student_name }}：</p>
+<p>您的设备借用申请状态已更新：</p>
+
+<div class="status-box">
+    <p><strong>申请信息：</strong></p>
+    <p>设备名称：{{ device_name }}</p>
+    <p>申请时间：{{ request_time }}</p>
+    <p>预期借用时间：{{ expected_borrow_time }}</p>
+    <p>预期归还时间：{{ expected_return_time }}</p>
+</div>
+
+<div class="info-box">
+    <p><strong>当前状态：</strong> {{ status_text }}</p>
+    {% if teacher_response %}
+    <p><strong>处理教师回复：</strong></p>
+    <p>{{ teacher_response }}</p>
+    {% endif %}
+</div>
+
+{% if status == 'approved' %}
+<div class="status-box">
+    <p>恭喜！您的借用申请已通过审核，请按时到指定地点领取设备。</p>
+    {% if borrow_time_tag %}
+    <p><strong>借用时间标签：</strong> {{ borrow_time_tag }}</p>
+    <p><em>请妥善保存此时间标签，用于设备归还时的身份验证。</em></p>
+    {% endif %}
+</div>
+{% elif status == 'rejected' %}
+<div class="error-box">
+    <p>很抱歉，您的借用申请未通过审核。如有疑问，请联系相关教师。</p>
+</div>
+{% endif %}
+
+<p>您可以登录系统查看详细信息。</p>
+<p>感谢您的使用！</p>
+{% endblock %}

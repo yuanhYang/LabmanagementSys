@@ -1,0 +1,26 @@
+{% extends "emails/base.html" %}
+
+{% block content %}
+<h2>{{ subject }}</h2>
+<p>尊敬的用户：</p>
+<p>您好！您正在进行<span class="highlight">{{ purpose_text }}</span>操作，请使用以下验证码完成验证：</p>
+
+<div class="code-container">
+    <div class="verification-code">{{ code }}</div>
+</div>
+
+<div class="warning-box">
+    <p><strong>🔒 重要提醒：</strong></p>
+    <ul>
+        <li>验证码有效期为<span class="highlight">{{ expire_minutes|default:10 }}分钟</span>，请及时使用</li>
+        <li>请勿将验证码泄露给他人</li>
+        <li>如非本人操作，请忽略此邮件</li>
+        <li>验证码仅可使用一次</li>
+    </ul>
+</div>
+
+<div class="divider"></div>
+
+<p>感谢您使用<span class="highlight">{{ system_name }}</span>实验室设备管理系统！</p>
+<p>如有疑问，请联系系统管理员。</p>
+{% endblock %}

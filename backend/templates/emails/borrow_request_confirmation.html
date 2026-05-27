@@ -1,0 +1,57 @@
+{% extends "emails/base.html" %}
+
+{% block title %}借用申请已提交{% endblock %}
+
+{% block content %}
+<h2>借用申请已提交</h2>
+
+<p>亲爱的 <strong>{{ student_name }}</strong> 同学：</p>
+<p>您的设备借用申请已成功提交，我们已通知相关教师进行处理。请耐心等待审核结果。</p>
+
+<div class="info-box">
+    <h3>申请详情</h3>
+    <table class="data-table">
+        <tr>
+            <td class="label">申请学生</td>
+            <td>{{ student_name }}</td>
+        </tr>
+        <tr>
+            <td class="label">申请设备</td>
+            <td>{{ device_name }}</td>
+        </tr>
+        <tr>
+            <td class="label">申请时间</td>
+            <td>{{ request_time }}</td>
+        </tr>
+        <tr>
+            <td class="label">预期借用时间</td>
+            <td>{{ expected_borrow_time }}</td>
+        </tr>
+        <tr>
+            <td class="label">预期归还时间</td>
+            <td>{{ expected_return_time }}</td>
+        </tr>
+        <tr>
+            <td class="label">借用用途</td>
+            <td>{{ purpose }}</td>
+        </tr>
+        <tr>
+            <td class="label">申请ID</td>
+            <td>#{{ request_id }}</td>
+        </tr>
+    </table>
+</div>
+
+<div class="status-box">
+    <p><strong>申请状态：</strong>已提交，等待教师审核</p>
+</div>
+
+<div class="warning-box">
+    <p><strong>温馨提示：</strong></p>
+    <ul>
+        <li>请保持联系方式畅通，以便教师及时与您联系</li>
+        <li>审核结果将通过邮件和站内信通知您</li>
+        <li>如需修改申请信息，请及时联系相关教师</li>
+    </ul>
+</div>
+{% endblock %}

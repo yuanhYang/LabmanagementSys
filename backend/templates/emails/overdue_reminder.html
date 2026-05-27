@@ -1,0 +1,42 @@
+{% extends "emails/base.html" %}
+
+{% block content %}
+<h2>设备借用逾期提醒</h2>
+<p>亲爱的 <span class="highlight">{{ student_name }}</span>：</p>
+
+<div class="warning-box">
+    <p><strong>⚠️ 重要提醒：</strong></p>
+    <p>您借用的设备已逾期 <span class="highlight">{{ overdue_days }}</span> 天，请尽快归还！</p>
+</div>
+
+<div class="info-box">
+    <h3>📋 借用信息</h3>
+    <ul>
+        <li><strong>设备名称：</strong>{{ device_name }}</li>
+        <li><strong>设备型号：</strong>{{ device_model }}</li>
+        <li><strong>借用日期：</strong>{{ borrow_date }}</li>
+        <li><strong>预期归还日期：</strong>{{ expected_return_date }}</li>
+        <li><strong>逾期天数：</strong><span class="highlight">{{ overdue_days }} 天</span></li>
+    </ul>
+</div>
+
+{% if overdue_days <= 3 %} <div class="status-box">
+    <p><strong>💡 温馨提示：</strong></p>
+    <p>设备借用已逾期，请尽快联系管理员安排归还事宜。</p>
+    </div>
+    {% elif overdue_days <= 7 %} <div class="warning-box">
+        <p><strong>⚠️ 严重提醒：</strong></p>
+        <p>设备借用已严重逾期，请立即联系管理员处理。</p>
+        </div>
+        {% else %}
+        <div class="error-box">
+            <p><strong>🚨 严重警告：</strong></p>
+            <p>设备借用已严重逾期，可能影响您的借用记录，请立即联系管理员。</p>
+        </div>
+        {% endif %}
+
+        <div class="divider"></div>
+
+        <p>如有疑问或需要延期，请联系系统管理员。</p>
+        <p>感谢您使用 <span class="highlight">{{ system_name }}</span> 实验室设备管理系统！</p>
+        {% endblock %}

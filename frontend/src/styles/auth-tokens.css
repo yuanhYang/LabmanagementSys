@@ -1,0 +1,63 @@
+/**
+ * 认证页与管理端共用的设计令牌（参考 xadmin-client / vue-pure-admin 分栏与动效尺度）
+ * 在 main.ts 全局引入，供 AuthLayout、DeviceManagement、ChatBox 等使用 CSS 变量。
+ */
+:root {
+  --auth-primary: #409eff;
+  --auth-primary-dark: #337ecc;
+  --auth-radius-lg: 16px;
+  --auth-radius-xl: 20px;
+  --auth-shadow-card: 0 12px 40px rgba(15, 23, 42, 0.12);
+  --auth-shadow-soft: 0 4px 24px rgba(15, 23, 42, 0.08);
+  --auth-transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  --auth-brand-bg: linear-gradient(145deg, #1e3a5f 0%, #0f172a 45%, #1e293b 100%);
+  --auth-text-muted: #64748b;
+}
+
+/* 轻量进入动效（避免引入完整 animate.css） */
+@keyframes auth-fade-in-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.auth-animate-in {
+  animation: auth-fade-in-up 0.45s var(--auth-transition) both;
+}
+
+/* 路由过渡：认证页 */
+.auth-page-enter-active,
+.auth-page-leave-active {
+  transition:
+    opacity 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.auth-page-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.auth-page-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+/* 管理端子页切换：参考 vue-pure-admin / xadmin 类产品的轻量淡入位移 */
+.mgmt-view-enter-active,
+.mgmt-view-leave-active {
+  transition:
+    opacity 0.22s var(--auth-transition),
+    transform 0.22s var(--auth-transition);
+}
+
+.mgmt-view-enter-from,
+.mgmt-view-leave-to {
+  opacity: 0;
+  transform: translateY(8px);
+}

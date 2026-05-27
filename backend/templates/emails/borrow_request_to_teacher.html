@@ -1,0 +1,54 @@
+{% extends "emails/base.html" %}
+
+{% block title %}新的设备借用申请{% endblock %}
+
+{% block content %}
+<h2>新的设备借用申请</h2>
+
+<p>尊敬的 <strong>{{ teacher_name }}</strong> 老师：</p>
+<p>您收到一个新的设备借用申请，请及时处理。</p>
+
+<div class="info-box">
+    <h3>申请详情</h3>
+    <table class="data-table">
+        <tr>
+            <td class="label">申请学生</td>
+            <td>{{ student_name }} ({{ student_id }})</td>
+        </tr>
+        <tr>
+            <td class="label">申请设备</td>
+            <td>{{ device_name }}</td>
+        </tr>
+        <tr>
+            <td class="label">申请时间</td>
+            <td>{{ request_time }}</td>
+        </tr>
+        <tr>
+            <td class="label">预期借用时间</td>
+            <td>{{ expected_borrow_time }}</td>
+        </tr>
+        <tr>
+            <td class="label">预期归还时间</td>
+            <td>{{ expected_return_time }}</td>
+        </tr>
+        <tr>
+            <td class="label">借用用途</td>
+            <td>{{ purpose }}</td>
+        </tr>
+        <tr>
+            <td class="label">申请ID</td>
+            <td>#{{ request_id }}</td>
+        </tr>
+    </table>
+</div>
+
+<div class="status-box">
+    <p><strong>温馨提示：</strong>请登录系统及时处理此申请，确保学生能够按时借用设备。</p>
+</div>
+
+{% if site_url %}
+<div style="text-align: center; margin-top: 20px;">
+    <a class="btn btn--block" href="{{ site_url }}/borrow-requests">{{ borrow_request_action_label }}</a>
+</div>
+{% endif %}
+{% endblock %}

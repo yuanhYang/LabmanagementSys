@@ -1,0 +1,36 @@
+# Windows development requirements
+# Note: uwsgi/gunicorn are production WSGI servers and are not supported on Windows.
+# Use: pip install -r requirements.windows.txt
+
+asgiref==3.9.2
+certifi==2025.8.3
+charset-normalizer==3.4.3
+Django==5.2.7
+django-cors-headers==4.9.0
+djangorestframework==3.16.1
+drf-yasg==1.21.11
+idna==3.10
+inflection==0.5.1
+mysqlclient==2.2.7
+packaging==25.0
+pytz==2025.2
+PyYAML==6.0.3
+redis==6.4.0
+requests==2.32.5
+setuptools<81
+sqlparse==0.5.3
+tzdata==2025.2
+uritemplate==4.2.0
+
+# LLM client (OpenAI compatible; used for 阿里云百炼 compatible-mode)
+openai==1.68.2
+
+# Celery
+celery==5.5.3
+django-celery-beat>=2.8.0
+
+# Config
+python-decouple==3.8
+
+# Static files
+whitenoise==6.6.0
